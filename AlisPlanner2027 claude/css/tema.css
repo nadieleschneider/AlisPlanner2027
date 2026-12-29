@@ -1,0 +1,132 @@
+/* AlisPlanner 2027: tema (cores, luz, tipografia e base) */
+
+:root {
+  color-scheme: dark;
+
+  /* Superfícies */
+  --bg: #0B1220;
+  --bg2: #101E36;
+  --card: #111C2E;
+  --card-alto: #16243B;
+  --campo: #0D1727;
+  --trilho: #1B2A44;
+  --b: #22314D;
+  --b-forte: #31476D;
+
+  /* Texto */
+  --t: #E8EEF7;
+  --t2: #93A4BC;
+
+  /* Acentos */
+  --c: #0EA5B7;
+  --c-claro: #4FD1E0;
+  --c-escuro: #0A6F80;
+  --o: #D9A441;
+  --o-claro: #F0C873;
+
+  /* Estados */
+  --ok: #4CC38A;
+  --alerta: #E0A84B;
+  --perigo: #E5737D;
+
+  /* Degradês */
+  --grad-fundo: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+  --grad-card: linear-gradient(155deg, #17263F 0%, var(--card) 45%, #0F192A 100%);
+  --grad-acao: linear-gradient(135deg, #13B8CB 0%, var(--c) 45%, var(--c-escuro) 100%);
+  --grad-ativo: linear-gradient(90deg, #14304F 0%, #0E2A44 100%);
+  --grad-barra: linear-gradient(90deg, var(--c-escuro), var(--c-claro));
+  --grad-ouro: linear-gradient(90deg, #B5832A, var(--o-claro));
+
+  /* Luz e profundidade (luz vindo de cima e da esquerda) */
+  --brilho: inset 0 1px 0 rgba(255, 255, 255, .08), inset 1px 0 0 rgba(255, 255, 255, .03);
+  --sombra: 0 12px 32px rgba(2, 8, 20, .45);
+  --sombra-alta: 0 24px 60px rgba(2, 8, 20, .65);
+  --glow: 0 0 18px rgba(14, 165, 183, .45);
+  --glow-suave: 0 0 14px rgba(14, 165, 183, .22);
+
+  /* Formas, espaços e ritmo */
+  --r: 16px;
+  --r-p: 10px;
+  --r-pill: 999px;
+  --e1: 4px;
+  --e2: 8px;
+  --e3: 12px;
+  --e4: 16px;
+  --e5: 24px;
+  --e6: 36px;
+  --transicao: 180ms ease;
+
+  /* Letras */
+  --serifa: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--t);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  background: var(--grad-fundo) fixed;
+}
+
+/* Vinheta e um foco de luz no canto superior esquerdo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 18% -8%, rgba(36, 92, 150, .28), transparent 70%),
+    radial-gradient(ellipse at center, transparent 55%, rgba(2, 6, 14, .6) 100%);
+}
+
+h1, h2 {
+  font-family: var(--serifa);
+  font-weight: 400;
+  letter-spacing: .01em;
+  line-height: 1.2;
+}
+h1 { font-size: clamp(34px, 7vw, 60px); }
+h2 { font-size: 27px; }
+h3 { margin: 0 0 var(--e3); font-size: 16px; font-weight: 600; }
+h4 { margin: var(--e4) 0 var(--e1); font-size: 14px; font-weight: 600; color: var(--t2); }
+p  { margin: 0 0 var(--e3); }
+small { font-size: 12.5px; }
+
+a { color: var(--c-claro); text-underline-offset: 3px; }
+img { max-width: 100%; }
+
+::selection { background: rgba(14, 165, 183, .4); }
+
+:focus-visible {
+  outline: 2px solid var(--c-claro);
+  outline-offset: 2px;
+}
+
+input[type="checkbox"], input[type="range"] { accent-color: var(--c); }
+input[type="checkbox"] { width: 18px; height: 18px; flex: none; cursor: pointer; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--b-forte) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --t: #111;
+    --t2: #444;
+  }
+  html, body { background: #fff; }
+  body::before { display: none; }
+}

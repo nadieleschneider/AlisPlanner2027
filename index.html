@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlisPlanner 2027</title>
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+  <div id="capa">
+    <p>PROJETO 2027</p>
+    <h1>AlisPlanner 2027</h1>
+    <p>Seu ano, organizado do seu jeito.</p>
+    <button id="entrar">ENTRAR</button>
+  </div>
+  <nav id="menu" aria-label="Menu"></nav>
+  <main>
+    <header>
+      <button id="abre" aria-label="Abrir menu">☰</button>
+      <h2 id="titulo"></h2>
+      <input id="busca" type="search" placeholder="Buscar" aria-label="Busca global">
+      <button class="p" id="novo">+ Novo</button>
+    </header>
+    <div id="tela"></div>
+  </main>
+  <dialog id="modal"></dialog>
+  <script src="js/dados.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>
